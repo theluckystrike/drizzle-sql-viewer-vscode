@@ -1,0 +1,320 @@
+{
+  "name": "zovo-drizzle-sql-viewer",
+  "displayName": "Drizzle & Migration Inspector",
+  "description": "Inspect drizzle.config.ts/js, _journal.json and *.migration.sql files offline in VS Code: dialect/schema/out config table, migration journal timeline and static migration safety findings without database or Drizzle Kit CLI calls.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/drizzle-sql-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/drizzle-sql-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/drizzle-sql-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "drizzle",
+    "drizzle-orm",
+    "drizzle-kit",
+    "migration",
+    "sql",
+    "journal",
+    "postgres",
+    "sqlite"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-drizview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-drizview.viewer",
+        "displayName": "Drizzle & Migration Inspector",
+        "selector": [
+          {
+            "filenamePattern": "drizzle.config.ts"
+          },
+          {
+            "filenamePattern": "drizzle.config.js"
+          },
+          {
+            "filenamePattern": "_journal.json"
+          },
+          {
+            "filenamePattern": "*.migration.sql"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoDrizview.openWith",
+        "title": "Open in Drizzle & Migration Inspector",
+        "category": "Drizzle & Migration Inspector",
+        "icon": "$(database)"
+      },
+      {
+        "command": "zovoDrizview.openSample",
+        "title": "Open the Sample drizzle.config.ts File",
+        "category": "Drizzle & Migration Inspector"
+      },
+      {
+        "command": "zovoDrizview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Drizzle & Migration Inspector"
+      },
+      {
+        "command": "zovoDrizview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Drizzle & Migration Inspector"
+      },
+      {
+        "command": "zovoDrizview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Drizzle & Migration Inspector"
+      },
+      {
+        "command": "zovoDrizview.auditMigrations",
+        "title": "Audit Drizzle migration safety (Pro, 1 free try)",
+        "category": "Drizzle & Migration Inspector"
+      },
+      {
+        "command": "zovoDrizview.diffJournals",
+        "title": "Compare two Drizzle configs or journals (Pro, 1 free try)",
+        "category": "Drizzle & Migration Inspector"
+      },
+      {
+        "command": "zovoDrizview.exportMigrationLog",
+        "title": "Export migration timeline and risks (Pro, 1 free try)",
+        "category": "Drizzle & Migration Inspector"
+      },
+      {
+        "command": "zovoDrizview.zovoPro.auditMigrations",
+        "title": "Zovo Pro: Audit Drizzle migration safety"
+      },
+      {
+        "command": "zovoDrizview.zovoPro.diffJournals",
+        "title": "Zovo Pro: Compare two Drizzle configs or journals"
+      },
+      {
+        "command": "zovoDrizview.zovoPro.exportMigrationLog",
+        "title": "Zovo Pro: Export migration timeline and risks"
+      },
+      {
+        "command": "zovoDrizview.zovoTitle.auditMigrations",
+        "title": "Zovo Pro: Audit Drizzle migration safety"
+      },
+      {
+        "command": "zovoDrizview.zovoTitle.diffJournals",
+        "title": "Zovo Pro: Compare two Drizzle configs or journals"
+      },
+      {
+        "command": "zovoDrizview.zovoTitle.exportMigrationLog",
+        "title": "Zovo Pro: Export migration timeline and risks"
+      },
+      {
+        "command": "zovoDrizview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDrizview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDrizview.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDrizview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDrizview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDrizview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDrizview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoDrizview.zovoTitle.auditMigrations",
+          "when": "activeCustomEditorId == 'zovo-drizview.viewer' && config.zovoDrizview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoDrizview.zovoTitle.diffJournals",
+          "when": "activeCustomEditorId == 'zovo-drizview.viewer' && config.zovoDrizview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoDrizview.zovoTitle.exportMigrationLog",
+          "when": "activeCustomEditorId == 'zovo-drizview.viewer' && config.zovoDrizview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoDrizview.openWith",
+          "when": "resourceFilename =~ /^(drizzle\\.config\\.(ts|js)|_journal\\.json|.+\\.migration\\.sql)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoDrizview.zovoPro.auditMigrations",
+          "when": "resourceFilename =~ /^(drizzle\\.config\\.(ts|js)|_journal\\.json|.+\\.migration\\.sql)$/i && !explorerResourceIsFolder && config.zovoDrizview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoDrizview.zovoPro.diffJournals",
+          "when": "resourceFilename =~ /^(drizzle\\.config\\.(ts|js)|_journal\\.json|.+\\.migration\\.sql)$/i && !explorerResourceIsFolder && config.zovoDrizview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoDrizview.zovoPro.exportMigrationLog",
+          "when": "resourceFilename =~ /^(drizzle\\.config\\.(ts|js)|_journal\\.json|.+\\.migration\\.sql)$/i && !explorerResourceIsFolder && config.zovoDrizview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoDrizview.auditMigrations",
+          "when": "config.zovoDrizview.showProTools"
+        },
+        {
+          "command": "zovoDrizview.diffJournals",
+          "when": "config.zovoDrizview.showProTools"
+        },
+        {
+          "command": "zovoDrizview.exportMigrationLog",
+          "when": "config.zovoDrizview.showProTools"
+        },
+        {
+          "command": "zovoDrizview.zovoPro.auditMigrations",
+          "when": "false"
+        },
+        {
+          "command": "zovoDrizview.zovoPro.diffJournals",
+          "when": "false"
+        },
+        {
+          "command": "zovoDrizview.zovoPro.exportMigrationLog",
+          "when": "false"
+        },
+        {
+          "command": "zovoDrizview.zovoTitle.auditMigrations",
+          "when": "false"
+        },
+        {
+          "command": "zovoDrizview.zovoTitle.diffJournals",
+          "when": "false"
+        },
+        {
+          "command": "zovoDrizview.zovoTitle.exportMigrationLog",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Drizzle & Migration Inspector",
+      "properties": {
+        "zovoDrizview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Files up to this size open in Drizzle & Migration Inspector."
+        },
+        "zovoDrizview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Entries shown on one page."
+        },
+        "zovoDrizview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (migration audit, config or journal diff and migration log export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoDrizview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Drizzle files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoDrizview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.drizview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoDrizview.start",
+        "title": "Get started with Drizzle & Migration Inspector",
+        "description": "Inspect drizzle.config.ts, drizzle.config.js, _journal.json and *.migration.sql files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Drizzle config, journal or migration SQL file",
+            "description": "Click any drizzle.config.ts, drizzle.config.js, _journal.json or *.migration.sql file in the Explorer, or run Open in Drizzle & Migration Inspector.\n[Open the sample drizzle.config.ts file](command:zovoDrizview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A Drizzle config and migration journal open in the viewer showing dialect, schema, out directory, migration timeline and static safety findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoDrizview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
